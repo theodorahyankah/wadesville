@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wadesville | Short & Long-Term Stays in Accra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --ink: #111315;
+            --muted: #5F6672;
+            --surface: #FFFFFF;
+            --soft: #F6F7F9;
+            --line: #E5E8EC;
+            --accent: #B45309;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--surface);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+            padding: 1rem 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--ink);
+        }
+
+        .header-cta {
+            background: var(--ink);
+            color: var(--surface);
+            text-decoration: none;
+            padding: 0.65rem 1.25rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        /* Full-bleed Editorial Hero */
+        .hero {
+            position: relative;
+            min-height: 78vh;
+            display: flex;
+            align-items: flex-end;
+            padding: 4rem 6%;
+            background: linear-gradient(to top, rgba(17, 19, 21, 0.85), rgba(17, 19, 21, 0.25)), url('image_3.jpeg') center/cover no-repeat;
+            color: var(--surface);
+        }
+
+        .hero-inner {
+            max-width: 720px;
+        }
+
+        .eyebrow {
+            font-size: 0.8rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #FCD34D;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            line-height: 1.08;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #E5E7EB;
+            max-width: 580px;
+            margin-bottom: 1.75rem;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        .btn-light {
+            background: var(--surface);
+            color: var(--ink);
+            text-decoration: none;
+            padding: 0.85rem 1.5rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .btn-ghost {
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: var(--surface);
+            text-decoration: none;
+            padding: 0.85rem 1.5rem;
+            border-radius: 999px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 6%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .section-head h2 {
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            max-width: 460px;
+            font-size: 0.95rem;
+        }
+
+        /* Spaces / Gallery Cards */
+        .spaces-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .space-card {
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .space-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .space-meta {
+            padding: 1.1rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .space-meta span {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .space-meta small {
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        /* Features Strip */
+        .features-bg {
+            background: var(--soft);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+        }
+
+        .feature-item {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .feature-item i {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .feature-item h3 {
+            font-size: 1rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .feature-item p {
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        /* Location */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .location-box img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+        }
+
+        /* CTA Band */
+        .cta-band {
+            background: var(--ink);
+            color: var(--surface);
+            border-radius: 20px;
+            padding: 3.5rem 2.5rem;
+            text-align: center;
+        }
+
+        .cta-band h2 {
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            margin-bottom: 0.75rem;
+        }
+
+        .cta-band p {
+            color: #C7CDD6;
+            max-width: 540px;
+            margin: 0 auto 1.75rem;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 92vw;
+            max-height: 85vh;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 1.25rem;
+            right: 1.5rem;
+            background: #FFFFFF;
+            color: #111315;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .wa-float {
+            position: fixed;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #25D366;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            text-decoration: none;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+            z-index: 200;
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 2rem 6%;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 900px) {
+            nav { display: none; }
+            .spaces-grid { grid-template-columns: repeat(2, 1fr); }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .location-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 560px) {
+            .spaces-grid, .features-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+        <header>
+        <a href="#" class="brand" style="display: flex; flex-direction: column; line-height: 1.2;">
+            <span>Wadesville</span>
+            <small style="font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; text-transform: none; color: var(--muted); margin-top: 2px;">Stay, Relax, Repeat..</small>
+        </a>
+        <nav>
+            <a href="#spaces">Spaces</a>
+            <a href="#amenities">Amenities</a>
+            <a href="#location">Location</a>
+        </nav>
+        <a href="https://www.booking.com/Share-jKV8vQI" target="_blank" class="header-cta">Book Stay</a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="eyebrow">Ashalebotwe, Near Starbite · Accra</div>
+            <h1>Curated for a night. Designed to stay a while.</h1>
+            <p>A 3-bedroom, 3-bathroom residence designed for comfort, privacy, and seamless stays with reliable power, Wi-Fi, and easy access across Accra.</p>
+            <div class="actions">
+                <a href="https://www.booking.com/Share-jKV8vQI" target="_blank" class="btn-light">Book on Booking.com</a>
+                <a href="https://wa.me/233244230032" target="_blank" class="btn-ghost">Message on WhatsApp</a>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <section id="spaces">
+        <div class="container">
+            <div class="section-head">
+                <h2>Inside the Residence</h2>
+                <p>Tap any space to view full size. Available for both short getaways and longer stays.</p>
+            </div>
+            <div class="spaces-grid">
+                <div class="space-card" onclick="openModal('image_3.jpeg')">
+                    <img src="image_3.jpeg" alt="Kitchen">
+                    <div class="space-meta"><span>Kitchen</span><small>Tap to view</small></div>
+                </div>
+                <div class="space-card" onclick="openModal('image_9.jpeg')">
+                    <img src="image_9.jpeg" alt="Alternate Living View">
+                    <div class="space-meta"><span>Lounge Area</span><small>Tap to view</small></div>
+                </div> 
+                <div class="space-card" onclick="openModal('image_14.jpeg')">
+                    <img src="image_14.jpeg" alt="Living Room">
+                    <div class="space-meta"><span>Living Room</span><small>Tap to view</small></div>
+                </div>
+                <div class="space-card" onclick="openModal('image_12.jpeg')">
+                    <img src="image_12.jpeg" alt="Dining Space">
+                    <div class="space-meta"><span>Dining Space</span><small>Tap to view</small></div>
+                </div>
+                <div class="space-card" onclick="openModal('image_4.jpeg')">
+                    <img src="image_4.jpeg" alt="Washroom">
+                    <div class="space-meta"><span>Washroom</span><small>Tap to view</small></div>
+                </div>
+                <div class="space-card" onclick="openModal('image_11.jpeg')">
+                    <img src="image_11.jpeg" alt="Master Suite">
+                    <div class="space-meta"><span>Master Room</span><small>Tap to view</small></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="amenities" class="features-bg">
+        <div class="container">
+            <div class="section-head">
+                <h2>Built for Easy Living</h2>
+                <p>Practical essentials so you can settle in without friction.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Standby Generator</h3>
+                    <p>Backup power to keep your stay running smoothly.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-snowflake"></i>
+                    <h3>Air Conditioning</h3>
+                    <p>Cooling across the rooms for Accra's warm weather.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-wifi"></i>
+                    <h3>High-Speed Wi-Fi</h3>
+                    <p>Stay connected for work, streaming, or planning trips.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>24/7 Security</h3>
+                    <p>Peace of mind in a gated setting near Starbite.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="location">
+        <div class="container location-grid">
+            <div>
+                <div class="eyebrow" style="color: var(--accent);">Location</div>
+                <h2 style="font-size: 2rem; margin-bottom: 0.75rem;">Ashalebotwe, Accra</h2>
+                <p style="color: var(--muted); margin-bottom: 1.5rem;">Located near Starbite in Ashalebotwe with straightforward access to nearby shops, dining spots, and routes across Accra.</p>
+                <a href="https://maps.app.goo.gl/jWzXqKChGpqvBq799" target="_blank" class="header-cta" style="display: inline-block;">Open in Google Maps</a>
+            </div>
+            <div class="location-box">
+                <img src="image_13.jpeg" alt="Wadesville Surroundings">
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="cta-band">
+                <h2>Ready to reserve your dates?</h2>
+                <p>Book directly through Booking.com or chat with us on WhatsApp for availability and stay details.</p>
+                <div class="actions" style="justify-content: center;">
+                    <a href="https://www.booking.com/Share-jKV8vQI" target="_blank" class="btn-light">Reserve on Booking.com</a>
+                    <a href="https://wa.me/233244230032" target="_blank" class="btn-ghost">WhatsApp +233 24 423 0032</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Wadesville · Ashalebotwe, Accra, Ghana</p>
+    </footer>
+
+    <a href="https://wa.me/233244230032" target="_blank" class="wa-float" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="lightbox" id="lightbox" onclick="closeModal(event)">
+        <button class="lightbox-close" onclick="closeModal(event, true)">&times;</button>
+        <img id="lightboxImg" src="" alt="Full view">
+    </div>
+
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        function openModal(src) {
+            lightboxImg.src = src;
+            lightbox.classList.add('open');
+        }
+
+        function closeModal(e, force = false) {
+            if (force || e.target === lightbox) {
+                lightbox.classList.remove('open');
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') lightbox.classList.remove('open');
+        });
+    </script>
+</body>
+</html>
